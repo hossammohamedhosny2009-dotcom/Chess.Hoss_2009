@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chess.Hoss - Setup</title>
+<link rel="icon" href="chess-hoss-logo.jpeg">
+<style>
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#1a1a1a);
+font-family:Arial;
+color:gold;
+padding:15px;
+box-sizing:border-box;
+}
+
+/* 🔥 كارد مع Shadow قوي */
+.box{
+width:100%;
+max-width:340px;
+
+padding:28px 20px;
+
+border:2px solid rgba(255,215,0,0.9);
+border-radius:15px;
+
+/* 🔥 ظل أقوى */
+box-shadow:
+0 0 8px rgba(255,215,0,0.6),
+0 0 20px rgba(255,215,0,0.5),
+0 0 40px rgba(255,215,0,0.35),
+0 0 80px rgba(255,215,0,0.2);
+
+background:rgba(0,0,0,0.45);
+
+text-align:center;
+
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+h2{
+margin:0;
+font-size:22px;
+}
+
+/* inputs + select */
+input, select{
+width:100%;
+padding:12px;
+
+border:none;
+border-radius:10px;
+
+font-size:15px;
+
+box-sizing:border-box;
+outline:none;
+}
+
+/* input */
+input{
+background:#fff;
+color:#000;
+}
+
+/* select */
+select{
+background:#111;
+color:gold;
+border:1px solid gold;
+}
+
+/* button */
+button{
+width:100%;
+padding:12px;
+
+background:gold;
+border:none;
+border-radius:10px;
+
+font-size:15px;
+font-weight:bold;
+
+cursor:pointer;
+transition:0.2s;
+
+box-sizing:border-box;
+}
+
+button:hover{
+background:#ffdf33;
+transform:scale(1.03);
+box-shadow:0 0 15px gold;
+}
+
+/* 📱 موبايل */
+@media (max-width:480px){
+.box{
+max-width:95%;
+padding:22px 15px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>♟️ Game Setup</h2>
+
+<input type="text" id="p1" placeholder="Player 1 Name">
+<input type="text" id="p2" placeholder="Player 2 Name">
+
+<select id="time">
+<option value="5">5 Minutes</option>
+<option value="10">10 Minutes</option>
+<option value="15">15 Minutes</option>
+</select>
+
+<button onclick="startGame()">Start Game</button>
+
+</div>
+
+<script>
+function startGame(){
+let p1 = document.getElementById("p1").value;
+let p2 = document.getElementById("p2").value;
+let time = document.getElementById("time").value;
+
+if(p1 === "" || p2 === ""){
+alert("Enter player names");
+return;
+}
+
+localStorage.setItem("p1", p1);
+localStorage.setItem("p2", p2);
+localStorage.setItem("time", time);
+
+window.location.href = "game.html";
+}
+</script>
+
+</body>
+</html>
